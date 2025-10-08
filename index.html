@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Synapse Squad — AI Mental Health Companion (Prototype)</title>
+  <meta name="description" content="Synapse Squad prototype: AI-powered mood check-in, coping tools, and mood tracking." />
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synapse Squad logo">
+            <rect width="64" height="64" rx="12" fill="#eef6ff"/>
+            <path d="M20 28c0-6 5-10 12-10s12 4 12 10-5 12-12 12S20 34 20 28z" fill="#6c8ef5" opacity="0.12"/>
+            <path d="M24 28c0-4 3-7 8-7s8 3 8 7-3 9-8 9-8-5-8-9z" stroke="#6c8ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="title">Synapse Squad</div>
+          <div class="subtitle">AI Mental Health Companion — Prototype</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#diary">Diary</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <h1>Your AI-powered mental health companion — support that listens.</h1>
+        <p class="lead">Synapse Squad helps you check in, get instant coping tools, and track mood trends over time — privately, in your browser.</p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-primary" id="startBtn">Start Check-in</button>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+
+        <ul class="highlights">
+          <li><strong>Real-time analysis</strong><span>Text or voice — quick detection of emotional tone.</span></li>
+          <li><strong>Personalized coping</strong><span>Meditation, journaling prompts, CBT exercises.</span></li>
+          <li><strong>Mood tracking</strong><span>Daily logs with trend visualization.</span></li>
+        </ul>
+      </div>
+
+      <aside class="hero-right panel" aria-labelledby="checkin-heading">
+        <h3 id="checkin-heading">Mood Check-In</h3>
+
+        <div class="mood-box" role="region" aria-live="polite">
+          <label for="moodInput" class="sr-only">Type how you're feeling</label>
+          <textarea id="moodInput" placeholder="I feel anxious about exams..." aria-label="Mood input text"></textarea>
+
+          <div class="controls">
+            <button class="btn btn-primary" id="analyzeBtn">Analyze mood</button>
+            <button class="btn btn-ghost" id="voiceBtn" title="Use voice input">🎤 Voice</button>
+            <div class="privacy-note">Private — stored only in your browser</div>
+          </div>
+
+          <div id="resultArea" class="result-area" style="display:none">
+            <div id="resultSummary" class="result-summary" role="status"></div>
+            <div id="copingTools" class="coping-tools" aria-live="polite"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="saveBtn">Save to diary</button>
+              <button class="btn btn-ghost" id="tryAnotherBtn">Try another</button>
+            </div>
+          </div>
+
+          <div class="quick-tools">
+            <button class="chip" id="medBtn">Guided breathing</button>
+            <button class="chip" id="journalBtn">Journaling prompt</button>
+            <button class="chip" id="affirmBtn">Affirmation</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="how" class="panel how-section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <div>
+            <strong>Input</strong>
+            <p>Type or speak how you feel.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <div>
+            <strong>AI Analysis</strong>
+            <p>On-device NLP-style scoring detects emotional tone and severity.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <div>
+            <strong>Response</strong>
+            <p>Personalized coping suggestions (meditation, journaling, music, CBT prompts).</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">4</span>
+          <div>
+            <strong>Tracking</strong>
+            <p>Mood diary saved locally with trend visualization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="panel features">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Mood Check-In</strong> Text or voice input, instant analysis.</li>
+        <li><strong>Personalized Suggestions</strong> Mindfulness, CBT prompts, journaling templates, affirmations.</li>
+        <li><strong>Mood Tracking</strong> Visualize changes over days and weeks.</li>
+        <li><strong>Emergency Mode</strong> Detects severe distress and suggests helplines & resources.</li>
+        <li><strong>Privacy-first</strong> All data stored locally in your browser (you control it).</li>
+      </ul>
+      <p class="muted small">This prototype demonstrates the UX and AI flow; production would connect to secure backend and stronger ML models with clinical oversight.</p>
+    </section>
+
+    <section id="diary" class="panel diary-panel">
+      <div class="diary-left">
+        <h2>Diary & Mood Trends</h2>
+        <canvas id="moodChart" aria-label="Mood trend chart"></canvas>
+        <div class="chart-actions">
+          <button class="btn btn-primary" id="clearDiary">Clear diary</button>
+          <button class="btn btn-ghost" id="exportBtn">Export JSON</button>
+        </div>
+      </div>
+
+      <aside class="diary-right">
+        <h3>Entries</h3>
+        <div class="log-list" id="logList" tabindex="0" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section id="contact" class="panel contact-panel">
+      <h2>Emergency & Resources</h2>
+      <p class="muted">If Synapse Squad detects severe distress, it will highlight emergency steps and local helplines. These are for guidance only — in emergencies call local emergency services.</p>
+      <div id="helplines" class="helplines">
+        <div class="card"><strong>India (Sample)</strong><div class="muted small">National Helpline: 14411</div></div>
+        <div class="card"><strong>UAE (Sample)</strong><div class="muted small">Emergency: 999</div></div>
+        <div class="card"><strong>Worldwide</strong><div class="muted small">Samaritans (24/7): +44 8457 90 90</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <strong>Synapse Squad</strong> — Prototype · Private & local to your browser</div>
+      <div>Made by Yuvraaj · <a href="mailto:support@synapsesquad.ai">support@synapsesquad.ai</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
